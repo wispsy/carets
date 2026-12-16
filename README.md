@@ -1,4 +1,13 @@
-# carets
+<table>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/wispsy/carets/main/docs/assets/carets-avatar.png" width="75" alt="" /></td>
+    <td>
+      <h1>carets</h1>
+      <a href="https://pypi.org/project/carets/"><img src="https://img.shields.io/pypi/v/carets" alt="PyPI" /></a>
+      <a href="https://pypi.org/project/carets/"><img src="https://img.shields.io/pypi/pyversions/carets" alt="Supported Python versions" /></a>
+    </td>
+  </tr>
+</table>
 
 Read the [API reference](docs/api.md), [application tutorials](docs/tutorials.md),
 [testing guide](docs/testing.md) and [compatibility matrix](docs/compatibility.md)
@@ -13,8 +22,20 @@ Carets provides incremental ANSI input parsing, immutable components,
 ANSI-aware styling, named zones, forms, and a cell-diffing renderer with DEC
 synchronized output.
 
-```bash
-pip install carets==0.2.0
+## Quickstart
+
+```sh
+python -m pip install carets==0.2.0
+```
+
+An input component can handle a key before a program owns the terminal.
+
+```python
+from carets import KeyMsg
+from carets.components import TextInput
+
+field = TextInput(placeholder="Name")
+assert field.update(KeyMsg(key="a", text="a")).value == "a"
 ```
 
 One Program owns input, commands, frames and terminal cleanup. Application
