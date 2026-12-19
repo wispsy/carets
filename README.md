@@ -3,17 +3,18 @@
     <td><img src="https://raw.githubusercontent.com/wispsy/carets/main/docs/assets/carets-avatar.png" width="75" alt="" /></td>
     <td>
       <h1>carets</h1>
-      <a href="https://pypi.org/project/carets/"><img src="https://img.shields.io/pypi/v/carets" alt="PyPI" /></a>
-      <a href="https://pypi.org/project/carets/"><img src="https://img.shields.io/pypi/pyversions/carets" alt="Supported Python versions" /></a>
+      <a href="https://github.com/wispsy/carets/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI%20%F0%9F%8D%91-private-blue" alt="CI 🍑 | private" /></a>
+      <a href="https://pypi.org/project/carets/"><img src="https://img.shields.io/pypi/v/carets" alt="pypi | version" /></a>
+      <a href="#quickstart"><img src="https://img.shields.io/badge/python-3.10%2B-blue" alt="python | 3.10+" /></a>
     </td>
   </tr>
 </table>
 
-Read the [API reference](docs/api.md), [application tutorials](docs/tutorials.md),
-[testing guide](docs/testing.md) and [compatibility matrix](docs/compatibility.md)
-for application composition. See [components](docs/components.md),
-[themes and shells](docs/design-system.md), [layout](docs/layout.md),
-[optional tables](docs/tables.md) and [release notes](docs/releases.md).
+Read the [API reference](https://github.com/wispsy/carets/blob/main/docs/api.md), [application tutorials](https://github.com/wispsy/carets/blob/main/docs/tutorials.md),
+[testing guide](https://github.com/wispsy/carets/blob/main/docs/testing.md) and [compatibility matrix](https://github.com/wispsy/carets/blob/main/docs/compatibility.md)
+for application composition. See [components](https://github.com/wispsy/carets/blob/main/docs/components.md),
+[themes and shells](https://github.com/wispsy/carets/blob/main/docs/design-system.md), [layout](https://github.com/wispsy/carets/blob/main/docs/layout.md),
+[optional tables](https://github.com/wispsy/carets/blob/main/docs/tables.md) and [release notes](https://github.com/wispsy/carets/blob/main/docs/releases.md).
 
 Carets 0.2 is a dependency-free Python 3.10+ asyncio terminal UI toolkit.
 The shared component foundation is ready to grow; APIs may change before 1.0.
@@ -24,8 +25,11 @@ synchronized output.
 
 ## Quickstart
 
+In a compatible [Evok](https://github.com/wispsy/evok) project, run
+`ev add carets` followed by `ev install`.
+
 ```sh
-python -m pip install carets==0.2.0
+python -m pip install carets==0.2.1
 ```
 
 An input component can handle a key before a program owns the terminal.
@@ -60,7 +64,7 @@ asyncio.run(main())
 ```
 
 The package lives under `src/carets`; runnable Python files belong under
-`examples/`. See [the architecture guide](docs/architecture.md) for the
+`examples/`. See [the architecture guide](https://github.com/wispsy/carets/blob/main/docs/architecture.md) for the
 module boundaries and naming rationale.
 
 The longer-term roadmap is documented in
@@ -74,5 +78,5 @@ python -m compileall -q src tests examples
 ```
 
 Managed async message producers use `Command.stream(factory)`. See the
-[streaming guide](docs/streaming.md) and `examples/streaming.py` for bounded live
+[streaming guide](https://github.com/wispsy/carets/blob/main/docs/streaming.md) and `examples/streaming.py` for bounded live
 updates, cooperative cancellation and cleanup.

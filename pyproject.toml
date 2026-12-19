@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "carets"
-version = "0.2.0"
+version = "0.2.1"
 description = "A dependency-free asyncio TUI toolkit for Python"
 keywords = ["terminal-ui", "asyncio", "ansi", "terminal-rendering"]
 readme = "README.md"
