@@ -7,14 +7,15 @@ import hashlib
 import io
 from pathlib import Path
 import tarfile
+import tomllib
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def check(directory, tag):
-    version = tag.removeprefix('v')
-    assert tag == 'v'+version and version == '0.2.0', 'Unexpected release tag'
+    version = tomllib.loads((ROOT / 'pyproject.toml').read_text(encoding='utf-8'))['project']['version']
+    assert tag == 'v' + version, 'Unexpected release tag'
     wheel = directory/f'carets-{version}-py3-none-any.whl'
     source = directory/f'carets-{version}.tar.gz'
     assert {p for p in directory.iterdir() if p.name != '.gitignore'} == {wheel, source}, 'Publish only the intended pair'
@@ -29,7 +30,7 @@ def check(directory, tag):
         assert not metadata.get_all('Requires-Dist'), 'Core must stay dependency-free'
         for name in ('LICENSE', 'UNICODE_LICENSE.txt'):
             assert files[prefix+'licenses/'+name] == (ROOT/name).read_bytes()
-        assert b'__version__ = "0.2.0"' in files['carets/__init__.py']
+        assert f'__version__ = "{version}"'.encode() in files['carets/__init__.py']
         for name in files:
             if name.startswith('carets/'):
                 assert '__pycache__' not in name and name.endswith('.py'), name
