@@ -20,3 +20,6 @@ __all__ += ["RichText", "TextSpan", "RadioGroup", "SelectMenu"]
 from .navigation import CommandItem, CommandPalette, TabItem, Tabs, Tree, TreeNode
 __all__ += ["CommandItem", "CommandPalette", "TabItem", "Tabs", "Tree", "TreeNode"]
 
+from .overlays import Dialog, Notification
+__all__ += ["Dialog", "Notification"]
+
