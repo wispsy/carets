@@ -17,3 +17,6 @@ from .rich_text import RichText, TextSpan
 from .selection import RadioGroup, SelectMenu
 __all__ += ["RichText", "TextSpan", "RadioGroup", "SelectMenu"]
 
+from .navigation import CommandItem, CommandPalette, TabItem, Tabs, Tree, TreeNode
+__all__ += ["CommandItem", "CommandPalette", "TabItem", "Tabs", "Tree", "TreeNode"]
+
