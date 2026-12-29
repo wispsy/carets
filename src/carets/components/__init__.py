@@ -23,3 +23,10 @@ __all__ += ["CommandItem", "CommandPalette", "TabItem", "Tabs", "Tree", "TreeNod
 from .overlays import Dialog, Notification
 __all__ += ["Dialog", "Notification"]
 
+from .textarea import TextArea
+from .filepicker import FileEntry, FilePicker, list_directory
+__all__ += ["TextArea", "FileEntry", "FilePicker", "list_directory"]
+
+from .splitpane import SplitPane
+__all__ += ["SplitPane"]
+
