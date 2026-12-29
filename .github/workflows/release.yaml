@@ -24,6 +24,7 @@ jobs:
           RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: python scripts/check_distribution.py dist --tag "$RELEASE_TAG"
       - run: python scripts/qualify.py dist
+      - run: python scripts/qualify.py dist --tables
       - uses: actions/upload-artifact@v4
         with:
           name: release-distributions

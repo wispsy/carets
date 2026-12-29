@@ -27,7 +27,10 @@ def check(directory, tag):
         assert metadata['Name'] == 'carets' and metadata['Version'] == version
         assert metadata['Requires-Python'] == '>=3.10'
         assert metadata['License-Expression'] == 'MIT AND Unicode-3.0'
-        assert not metadata.get_all('Requires-Dist'), 'Core must stay dependency-free'
+        assert metadata.get_all('Provides-Extra') == ['tables']
+        assert metadata.get_all('Requires-Dist') == [
+            'headless-spreadsheets<0.2,>=0.1.1; python_version >= "3.14" and extra == "tables"',
+        ], 'Only the optional Python 3.14+ tables integration may add a dependency'
         for name in ('LICENSE', 'UNICODE_LICENSE.txt'):
             assert files[prefix+'licenses/'+name] == (ROOT/name).read_bytes()
         assert f'__version__ = "{version}"'.encode() in files['carets/__init__.py']
@@ -47,8 +50,9 @@ def check(directory, tag):
         entries = {member.name: archive.extractfile(member).read() for member in archive.getmembers() if member.isfile()}
         prefix = f'carets-{version}/'
         assert all(name.startswith(prefix) and '..' not in Path(name).parts for name in entries)
-        for name in ('LICENSE', 'UNICODE_LICENSE.txt', 'requirements-tables.txt', 'docs/components.md', 'docs/releases.md'):
+        for name in ('LICENSE', 'UNICODE_LICENSE.txt', 'docs/components.md', 'docs/releases.md', 'docs/tables.md'):
             assert entries[prefix+name] == (ROOT/name).read_bytes(), name
+        assert prefix+'requirements-tables.txt' not in entries
         for name, data in files.items():
             if name.startswith('carets/'):
                 assert entries[prefix+'src/'+name] == data, name
