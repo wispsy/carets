@@ -25,5 +25,6 @@ No fixture claims to accelerate arbitrary external I/O.
 
 A reproducer consists of the model, initial state, exact send/send_bytes sequence,
 clock advances, resizes and expected frame. Parser property tests record their
-random seed and compare whole-input/chunked decoding. The tutorials are exercised
-through this same harness; no physical terminal is required.
+random seed and compare whole-input/chunked decoding. The tutorials,
+`examples/widgets.py` showcase and `tests/test_widget_contracts.py` contract
+suite are exercised through this same harness; no physical terminal is required.

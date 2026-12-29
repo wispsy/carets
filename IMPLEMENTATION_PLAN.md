@@ -188,3 +188,22 @@ before main, retain passing current-head evidence and update the Project/issues
 at integration. Keep numerical training in Thoughtformula, recipes/artifacts in
 Thoughtform, capability dispatch in Hidden Moves, storage in Backpack, scheduling
 in func_seq and document/table semantics in their owning libraries.
+
+## Core widget library and Carets v0.3.0 — 29 December 2026
+
+Milestone M4 and the growing widget inventory in issue #7 are complete on the
+dependency-free core:
+
+- Added `RichText` (`TextSpan`), `RadioGroup`, and `SelectMenu` (`CARET-WIDGET-01`).
+- Added `CommandPalette` (`CommandItem`), `Tree` (`TreeNode`), and `Tabs`
+  (`TabItem`) (`CARET-WIDGET-02`).
+- Added `Dialog` and `Notification` controls compatible with `AppShell`, `Theme`,
+  and `FocusManager` modal scopes (`CARET-WIDGET-03`).
+- Added multi-line grapheme-safe `TextArea` and pure `FilePicker` (`FileEntry`,
+  `list_directory`) (`CARET-WIDGET-04`).
+- Added interactive `SplitPane` over immutable layout primitives (`CARET-WIDGET-05`).
+- Added `examples/widgets.py`, cross-widget conformance checks in
+  `tests/test_widget_contracts.py`, and regularized `docs/` and `README.md`
+  (`CARET-WIDGET-06`).
+- Version 0.3.0 also ships the released `carets[tables]` optional extra from
+  `CARET-TABLE-02`.

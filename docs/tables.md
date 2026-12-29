@@ -2,8 +2,8 @@
 
 `TableModel` requires Python 3.14+ and Headless Spreadsheets 0.1.1 or newer
 within the 0.1 series. Install the optional integration from this checkout
-with `pip install '.[tables]'`. Distributions built with the extra can also
-be installed with `pip install 'carets[tables]'` once published. Core Carets
+with `pip install '.[tables]'`. Published distributions with the extra can be
+installed with `pip install 'carets[tables]'`. Core Carets
 remains dependency-free on Python 3.10+. The adapter consumes the public immutable
 Headless Spreadsheets TableSnapshot, SourceRow and SourceColumn contracts;
 querying, sorting, paging, persistence and revision-checked writes stay upstream.
