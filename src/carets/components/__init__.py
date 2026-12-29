@@ -13,3 +13,7 @@ __all__ += ["Component", "ComponentState", "ComponentAdapter", "Label", "Button"
 from .table import TableModel, TableSelection
 __all__ += ["TableModel", "TableSelection"]
 
+from .rich_text import RichText, TextSpan
+from .selection import RadioGroup, SelectMenu
+__all__ += ["RichText", "TextSpan", "RadioGroup", "SelectMenu"]
+
