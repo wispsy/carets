@@ -45,9 +45,11 @@ assert field.update(KeyMsg(key="a", text="a")).value == "a"
 One Program owns input, commands, frames and terminal cleanup. Application
 models can be mutable or return new immutable models from `update`. Theme and
 AppShell compose shared regions; component protocols and adapters keep widgets
-independent of terminal ownership. The widget inventory in issue #7 remains an
-open growth backlog. The optional snapshot table adapter needs the separately
-documented development version of Headless Spreadsheets on Python 3.14+.
+independent of terminal ownership. The core widget library includes labels,
+buttons, checkboxes, progress bars, rich text, radio groups, select menus,
+command palettes, trees, tabs, dialogs, notifications, text inputs, text areas,
+file pickers and interactive split panes. The optional read-only snapshot table
+adapter uses the released `carets[tables]` extra on Python 3.14+.
 
 ```python
 import asyncio
@@ -64,7 +66,8 @@ asyncio.run(main())
 ```
 
 The package lives under `src/carets`; runnable Python files belong under
-`examples/`. See [the architecture guide](https://github.com/wispsy/carets/blob/main/docs/architecture.md) for the
+`examples/` (including `examples/widgets.py` for the full widget showcase).
+See [the architecture guide](https://github.com/wispsy/carets/blob/main/docs/architecture.md) for the
 module boundaries and naming rationale.
 
 The longer-term roadmap is documented in
