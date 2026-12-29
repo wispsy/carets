@@ -150,6 +150,9 @@ publication are explicitly authorized after verification.
 6. CARET-TABLE-01: bounded read-only table viewport over public Headless Spreadsheets
    snapshots, stable source/row/column/revision identity, keyboard selection and
    virtualization. Storage and revision-checked edits stay in source adapters.
+   [CARET-TABLE-02](https://github.com/wispsy/carets/issues/36) installs the released
+   snapshot API through `carets[tables]` on Python 3.14+. Qualification exercises
+   the extra in fresh wheel and source installations and checks dependency-free core.
 7. HYP-TOOLS-01: selected Hidden Moves catalog, typed requests, application-owned
    authority, finite arguments/results, structural receipts and explicit uncertain
    effects/cancellation. Never reimplement schema dispatch or activate providers

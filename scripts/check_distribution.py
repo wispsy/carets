@@ -50,8 +50,9 @@ def check(directory, tag):
         entries = {member.name: archive.extractfile(member).read() for member in archive.getmembers() if member.isfile()}
         prefix = f'carets-{version}/'
         assert all(name.startswith(prefix) and '..' not in Path(name).parts for name in entries)
-        for name in ('LICENSE', 'UNICODE_LICENSE.txt', 'requirements-tables.txt', 'docs/components.md', 'docs/releases.md'):
+        for name in ('LICENSE', 'UNICODE_LICENSE.txt', 'docs/components.md', 'docs/releases.md', 'docs/tables.md'):
             assert entries[prefix+name] == (ROOT/name).read_bytes(), name
+        assert prefix+'requirements-tables.txt' not in entries
         for name, data in files.items():
             if name.startswith('carets/'):
                 assert entries[prefix+'src/'+name] == data, name

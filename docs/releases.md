@@ -28,8 +28,9 @@ focused guides for protocol opt-ins.
 
 Core has no runtime dependencies and supports Python 3.10+. Native terminal
 evidence covers POSIX; native Windows console input remains unqualified. The
-snapshot adapter requires Python 3.14+ and the Git pin in requirements-tables.txt,
-since published Headless Spreadsheets 0.1.0 predates snapshots. Complete widget
+snapshot adapter requires Python 3.14+. The original release used a development
+checkout of Headless Spreadsheets for the snapshot API. The current source uses
+the released API through the [`tables` extra](tables.md). Complete widget
 coverage stays in #7. Model providers and domain workflows stay upstream.
 
 Code is MIT licensed; bundled Unicode data carries Unicode-3.0. Both licenses
