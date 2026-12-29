@@ -1,12 +1,10 @@
 # Snapshot table presentation
 
-TableModel requires Python 3.14+ and the newer Headless Spreadsheets snapshot
-API. Install the pinned optional integration with
-`pip install -r requirements-tables.txt` from this checkout, then install Carets.
-Published Headless Spreadsheets 0.1.0 predates the snapshot API; it cannot satisfy
-this adapter. The development pin stays separate from PyPI package metadata,
-which cannot express a direct Git dependency. Core Carets remains dependency-free
-on Python 3.10+. The adapter consumes the public immutable
+`TableModel` requires Python 3.14+ and Headless Spreadsheets 0.1.1 or newer
+within the 0.1 series. Install the optional integration from this checkout
+with `pip install '.[tables]'`. Distributions built with the extra can also
+be installed with `pip install 'carets[tables]'` once published. Core Carets
+remains dependency-free on Python 3.10+. The adapter consumes the public immutable
 Headless Spreadsheets TableSnapshot, SourceRow and SourceColumn contracts;
 querying, sorting, paging, persistence and revision-checked writes stay upstream.
 Use `TableSource.query(...)` or another existing source adapter to obtain pages.
