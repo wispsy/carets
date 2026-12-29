@@ -3,9 +3,9 @@
     <td><img src="https://raw.githubusercontent.com/wispsy/carets/main/docs/assets/carets-avatar.png" width="75" alt="" /></td>
     <td>
       <h1>carets</h1>
-      <a href="https://github.com/wispsy/carets/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI%20%F0%9F%8D%91-private-blue" alt="CI 🍑 | private" /></a>
-      <a href="https://pypi.org/project/carets/"><img src="https://img.shields.io/pypi/v/carets" alt="pypi | version" /></a>
-      <a href="#quickstart"><img src="https://img.shields.io/badge/python-3.10%2B-blue" alt="python | 3.10+" /></a>
+      <a href="https://github.com/wispsy/carets/commits/main/"><img src="https://img.shields.io/github/checks-status/wispsy/carets/main?label=CI%20%F0%9F%8D%91" alt="CI 🍑" /></a>
+      <a href="https://pypi.org/project/carets/"><img src="https://img.shields.io/pypi/v/carets?label=pypi" alt="pypi" /></a>
+      <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.10%2B-blue" alt="python 3.10+" /></a>
     </td>
   </tr>
 </table>
@@ -16,8 +16,8 @@ for application composition. See [components](https://github.com/wispsy/carets/b
 [themes and shells](https://github.com/wispsy/carets/blob/main/docs/design-system.md), [layout](https://github.com/wispsy/carets/blob/main/docs/layout.md),
 [optional tables](https://github.com/wispsy/carets/blob/main/docs/tables.md) and [release notes](https://github.com/wispsy/carets/blob/main/docs/releases.md).
 
-Carets 0.2 is a dependency-free Python 3.10+ asyncio terminal UI toolkit.
-The shared component foundation is ready to grow; APIs may change before 1.0.
+Carets 0.3 is a dependency-free Python 3.10+ asyncio terminal UI toolkit.
+The core widget library is complete; APIs may still evolve before 1.0.
 
 Carets provides incremental ANSI input parsing, immutable components,
 ANSI-aware styling, named zones, forms, and a cell-diffing renderer with DEC
@@ -29,7 +29,7 @@ In a compatible [Evok](https://github.com/wispsy/evok) project, run
 `ev add carets` followed by `ev install`.
 
 ```sh
-python -m pip install carets==0.2.1
+python -m pip install carets==0.3.0
 ```
 
 An input component can handle a key before a program owns the terminal.
@@ -45,9 +45,11 @@ assert field.update(KeyMsg(key="a", text="a")).value == "a"
 One Program owns input, commands, frames and terminal cleanup. Application
 models can be mutable or return new immutable models from `update`. Theme and
 AppShell compose shared regions; component protocols and adapters keep widgets
-independent of terminal ownership. The widget inventory in issue #7 remains an
-open growth backlog. The optional snapshot table adapter needs the separately
-documented development version of Headless Spreadsheets on Python 3.14+.
+independent of terminal ownership. The core widget library includes labels,
+buttons, checkboxes, progress bars, rich text, radio groups, select menus,
+command palettes, trees, tabs, dialogs, notifications, text inputs, text areas,
+file pickers and interactive split panes. The optional read-only snapshot table
+adapter uses the released `carets[tables]` extra on Python 3.14+.
 
 ```python
 import asyncio
@@ -64,7 +66,8 @@ asyncio.run(main())
 ```
 
 The package lives under `src/carets`; runnable Python files belong under
-`examples/`. See [the architecture guide](https://github.com/wispsy/carets/blob/main/docs/architecture.md) for the
+`examples/` (including `examples/widgets.py` for the full widget showcase).
+See [the architecture guide](https://github.com/wispsy/carets/blob/main/docs/architecture.md) for the
 module boundaries and naming rationale.
 
 The longer-term roadmap is documented in

@@ -20,8 +20,11 @@ restore focus. Bind focus to ComponentState. Put status codes and errors in
 text; colors supplement them. Domain models, storage, provider selection and
 authorization belong to the consuming application.
 
-`examples/gallery.py` and `examples/queue.py` are independent models sharing
-these primitives. Both run in one Program and resize without a nested terminal.
-Hypnosis composes the same shell for harness jobs and measurements. Native raw
-terminal support remains qualified on POSIX; Windows can use application-owned
-message sources. See compatibility and Unicode policy docs for terminal limits.
+`examples/gallery.py`, `examples/queue.py` and `examples/widgets.py` are
+independent models sharing these primitives. All run in one Program and resize
+without a nested terminal. `Dialog` and `Notification` compose directly with
+shell modals and status roles; `SplitPane` composes two `Component` panes over
+the constraint layout primitives. Hypnosis composes the same shell for harness
+jobs and measurements. Native raw terminal support remains qualified on POSIX;
+Windows can use application-owned message sources. See compatibility and
+Unicode policy docs for terminal limits.

@@ -16,8 +16,8 @@ thread. Input add_reader support depends on the event loop/platform. Windows app
 can supply synthetic or application-owned message sources; the default native
 Windows console input path is not qualified. Grapheme segmentation uses bundled
 Unicode 18 data and passes its official conformance fixture. Cell width follows
-the documented policy and does not promise font-dependent shaping. Constraint
-layout, incremental input protocols, frame coalescing and component/theme/shell
-contracts ship in 0.2.0. The full widget backlog remains in issue #7. The optional
-Headless Spreadsheets snapshot integration is separately qualified on Python
-3.14 on Linux/macOS/Windows. No global input listener is installed.
+the documented policy and does not promise font-dependent shaping. Constraint layout, incremental input protocols, frame coalescing and the core
+component, theme and shell library ship in 0.3.0 (closing issue #7). The
+optional Headless Spreadsheets snapshot integration (`carets[tables]`) is
+separately qualified on Python 3.14 on Linux/macOS/Windows. No global input
+listener is installed.
