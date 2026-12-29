@@ -27,7 +27,10 @@ def check(directory, tag):
         assert metadata['Name'] == 'carets' and metadata['Version'] == version
         assert metadata['Requires-Python'] == '>=3.10'
         assert metadata['License-Expression'] == 'MIT AND Unicode-3.0'
-        assert not metadata.get_all('Requires-Dist'), 'Core must stay dependency-free'
+        assert metadata.get_all('Provides-Extra') == ['tables']
+        assert metadata.get_all('Requires-Dist') == [
+            'headless-spreadsheets<0.2,>=0.1.1; python_version >= "3.14" and extra == "tables"',
+        ], 'Only the optional Python 3.14+ tables integration may add a dependency'
         for name in ('LICENSE', 'UNICODE_LICENSE.txt'):
             assert files[prefix+'licenses/'+name] == (ROOT/name).read_bytes()
         assert f'__version__ = "{version}"'.encode() in files['carets/__init__.py']
