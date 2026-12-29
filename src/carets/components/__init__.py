@@ -27,3 +27,6 @@ from .textarea import TextArea
 from .filepicker import FileEntry, FilePicker, list_directory
 __all__ += ["TextArea", "FileEntry", "FilePicker", "list_directory"]
 
+from .splitpane import SplitPane
+__all__ += ["SplitPane"]
+
